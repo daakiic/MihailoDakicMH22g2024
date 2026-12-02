@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Point extends Shape {
 
 	private int x;
@@ -32,6 +34,12 @@ public class Point extends Shape {
 	}
 
 	@Override
+	public void draw(Graphics g) {
+		g.drawLine(x + 3, y, x - 3, y);
+		g.drawLine(x, y + 3, x, y - 3);
+	}
+
+	@Override
 	public void moveTo(int x, int y) {
 		this.x = x;
 		this.y = y;
@@ -58,7 +66,7 @@ public class Point extends Shape {
 	public int compareTo(Shape o) {
 		if (o instanceof Point) {
 			Point temp = (Point) o; // kastovanje
-			return (int)(distance(new Point(0, 0)) - temp.distance(new Point(0, 0)));
+			return (int) (distance(new Point(0, 0)) - temp.distance(new Point(0, 0)));
 		}
 		return 0;
 	}

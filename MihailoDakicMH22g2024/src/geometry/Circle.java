@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Circle extends Shape {
 
 	protected int radius;
@@ -25,6 +27,11 @@ public class Circle extends Shape {
 
 	public double circumference() {
 		return 2 * radius * Math.PI;
+	}
+
+	@Override
+	public void draw(Graphics g) {
+		g.drawOval(center.getX() - radius, center.getY() - radius, radius * 2, radius * 2);
 	}
 
 	@Override
@@ -61,7 +68,7 @@ public class Circle extends Shape {
 		}
 		return 0;
 	}
-	
+
 	@Override
 	public boolean equals(Object o) {
 		if (o instanceof Circle) {

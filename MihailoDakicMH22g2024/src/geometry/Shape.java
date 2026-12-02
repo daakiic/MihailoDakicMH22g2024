@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 // interfejs Comparable<tip> se koristi za sortiranje (sort) i dosutpna je (ne treba je praviti)
 public abstract class Shape implements Moveable, Comparable<Shape>{
 
@@ -14,6 +16,7 @@ public abstract class Shape implements Moveable, Comparable<Shape>{
 	}
 
 	public abstract boolean contains(int x, int y);
+	public abstract void draw(Graphics g);
 	
 	public boolean isSelected() {
 		return selected;

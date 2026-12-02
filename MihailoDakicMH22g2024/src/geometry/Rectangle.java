@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Rectangle extends Shape {
 
 	private Point upperLeft;
@@ -30,6 +32,11 @@ public class Rectangle extends Shape {
 	}
 
 	@Override
+	public void draw(Graphics g) {
+		g.drawRect(upperLeft.getX(), upperLeft.getY(), width, height);
+	}
+
+	@Override
 	public void moveTo(int x, int y) {
 		upperLeft.moveTo(x, y);
 	}
@@ -55,7 +62,7 @@ public class Rectangle extends Shape {
 		return String.format("(%s, %s), width = %s, height = %s", upperLeft.getX(), upperLeft.getY(), width, height);
 
 	}
-	
+
 	@Override
 	public int compareTo(Shape o) {
 		if (o instanceof Rectangle) {

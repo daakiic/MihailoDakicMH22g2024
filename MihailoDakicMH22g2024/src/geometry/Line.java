@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Line extends Shape {
 
 	private Point startPoint;
@@ -21,6 +23,11 @@ public class Line extends Shape {
 
 	public double length() {
 		return startPoint.distance(endPoint);
+	}
+
+	@Override
+	public void draw(Graphics g) {
+		g.drawLine(startPoint.getX(), startPoint.getY(), endPoint.getX(), endPoint.getY());
 	}
 
 	@Override
