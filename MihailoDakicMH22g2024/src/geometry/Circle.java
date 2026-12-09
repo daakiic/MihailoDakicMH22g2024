@@ -88,8 +88,11 @@ public class Circle extends Shape {
 		return center;
 	}
 
-	public void setRadius(int raidus) {
-		this.radius = raidus;
+	public void setRadius(int radius) throws Exception{
+		if(radius < 1) {
+			throw new Exception("Radius ne moze biti manji od 1");
+		}
+		this.radius = radius;
 	}
 
 	public void setCenter(Point center) {

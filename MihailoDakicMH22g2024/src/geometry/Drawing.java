@@ -51,7 +51,7 @@ public class Drawing extends JPanel {
 ////			samo one koje su u shape
 //		}
 //		
-//		g.setColor(Color.RED);
+		g.setColor(Color.RED);
 //		Iterator<Shape> it = shapes.iterator();
 //		while(it.hasNext()) {
 //			Shape selectedE1 = it.next();

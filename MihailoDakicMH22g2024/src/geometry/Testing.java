@@ -45,7 +45,11 @@ public class Testing {
 		r1.setUpperLeft(p1);
 		r1.setWidth(20);
 		r1.setHeight(10);
-		c1.setRadius(5);
+		try {
+			c1.setRadius(-10);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
 		c1.setCenter(p2);
 		l2.setStartPoint(p3);
 		l2.setEndPoint(new Point());
