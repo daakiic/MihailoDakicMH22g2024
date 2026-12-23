@@ -15,6 +15,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.JCheckBox;
@@ -81,9 +82,42 @@ public class FrmIgrac extends JFrame {
 		});
 		panelSouth.add(btnAdd);
 
+		JList<String> list = new JList<String>();
 		JButton btnModify = new JButton("Izmena igraca");
 		btnModify.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int selectedIndex = list.getSelectedIndex();
+				if (selectedIndex == -1) {
+//					Poziv ka statickoj metodi
+					JOptionPane.showMessageDialog(null, "Nista nije selektovano iz liste");
+				} else {
+					String nazivIgraca = list.getSelectedValue().trim();
+					String[] vrednosti = nazivIgraca.split(" ");
+					System.out.println(vrednosti);
+					try {
+						String ime = vrednosti[0];
+						String prezime = "";
+						for (int i = 0; i < vrednosti.length; i++) {
+							System.out.println(vrednosti[i]);
+							if (i == 0)
+								continue;
+							prezime += vrednosti[i] + " ";
+						}
+						DlgIgrac dlg = new DlgIgrac();
+						dlg.getTextFieldIme().setText(ime.trim());
+						dlg.getTextFieldPrezime().setText(prezime.trim());
+						dlg.setVisible(true);
+						if (dlg.isValid()) {
+							String modifikovano = dlg.getTextFieldIme().getText() + " "
+									+ dlg.getTextFieldPrezime().getText();
+							dlm.remove(selectedIndex);
+							dlm.add(selectedIndex, modifikovano);
+						}
+					} catch (Exception e2) {
+						JOptionPane.showMessageDialog(null, "Greska prilikom modfifikacije", "Greska",
+								JOptionPane.WARNING_MESSAGE);
+					}
+				}
 			}
 		});
 		btnModify.setFont(new Font("Dialog", Font.BOLD, 22));
@@ -139,7 +173,6 @@ public class FrmIgrac extends JFrame {
 		gbc_scrollPane.gridy = 1;
 		panelCenter.add(scrollPane, gbc_scrollPane);
 
-		JList<String> list = new JList<String>();
 		list.setModel(dlm);
 		list.setFont(new Font("Tahoma", Font.PLAIN, 22));
 		scrollPane.setViewportView(list);
